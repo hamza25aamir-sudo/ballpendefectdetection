@@ -1,0 +1,36 @@
+# Default training configuration.
+# Override at the CLI: python -m src.training.train --config configs/default.yaml epochs=20
+
+experiment_name: ballpen-defect
+model_name: ballpen-defect          # MLflow registered model name
+
+data:
+  root: data/raw
+  image_size: 128
+  batch_size: 32
+  num_workers: 2
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  classes: [ok, missing_cap, ink_leak, bent_body, broken_tip]
+
+model:
+  name: simple_cnn
+  num_classes: 5
+  dropout: 0.2
+
+training:
+  epochs: 10
+  lr: 0.001
+  weight_decay: 0.0001
+  device: auto                       # auto | cpu | cuda
+  seed: 42
+
+artifacts:
+  model_path: artifacts/model.pt
+  reference_profile: artifacts/reference_profile.json
+
+mlflow:
+  tracking_uri: ./mlruns
+  promote_to: Staging                # Staging | Production | None
